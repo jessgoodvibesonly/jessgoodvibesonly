@@ -1,4 +1,6 @@
 import LanguageMenu from "./language-menu";
+import Script from "next/script";
+import { googleTagInit, googleTagSrc } from "./google-tag";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -20,7 +22,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body><LanguageMenu />{children}</body>
+      <head>
+        <Script id="jess-google-tag-init" strategy="beforeInteractive">{googleTagInit}</Script>
+        <Script id="jess-google-tag" src={googleTagSrc} strategy="afterInteractive" />
+      </head>
+      <body><LanguageMenu />{children}<Script id="jess-booking-tracking" src="/booking-tracking.js" strategy="afterInteractive" /></body>
     </html>
   );
 }

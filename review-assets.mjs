@@ -1,0 +1,3 @@
+import {mkdir,writeFile,readFile} from 'node:fs/promises';import {dirname} from 'node:path';import {createHash} from 'node:crypto';
+const entries=JSON.parse(await readFile(new URL('./review-assets.json',import.meta.url),'utf8'));let next=0;
+async function worker(){while(next<entries.length){const e=entries[next++];const r=await fetch(e.url,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('Asset HTTP '+r.status+' '+e.path);const b=Buffer.from(await r.arrayBuffer());if(createHash('sha256').update(b).digest('hex')!==e.sha256)throw Error('Asset changed: '+e.path);await mkdir(dirname(e.path),{recursive:true});await writeFile(e.path,b);}}await Promise.all(Array.from({length:8},worker));

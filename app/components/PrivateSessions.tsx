@@ -2,7 +2,7 @@
 const bookingUrl =
   "https://calendly.com/aspiritualwarriorspath/intuitive-clarity-reading-for-entrepreneurs-creators";
 const monthlyMentorshipPaymentUrl =
-  "https://buy.stripe.com/28EcN51EEdCQe6q7iF4AU08";
+  "https://buy.stripe.com/7sY4gz6YY42g9QaeL74AU0o";
 
 function enquiryUrl(subject: string, body: string) {
   return `mailto:jessgoodvibesonly@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

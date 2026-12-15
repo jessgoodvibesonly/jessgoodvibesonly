@@ -35,9 +35,9 @@ export default function InnerCircle() {
         <div style={{border:"1px solid #be9876",borderRadius:20,background:"#ffffff0b",maxWidth:445,margin:"35px auto 0",padding:"30px 25px"}}>
           <p style={{fontFamily:"sans-serif",fontSize:12,letterSpacing:3,color:"#e8cd9c"}}>THE INNER CIRCLE · PRIVATE MEMBERSHIP</p>
           <div style={{fontSize:34,margin:"12px 0"}}>One membership. Personal guidance.</div>
-          <p style={{fontFamily:"sans-serif",fontSize:14}}>CA$33 / month · Monthly subscription</p>
+          <p style={{fontFamily:"sans-serif",fontSize:14}}>CA$11 / month · Monthly subscription</p>
           <p style={{fontSize:14,lineHeight:1.7,opacity:.85,marginTop:18}}>Explore the mentorship details below, then subscribe securely. After payment, <a href="mailto:jessgoodvibesonly@gmail.com?subject=My%20Inner%20Circle%20welcome" style={{color:"#e8cd9c",textUnderlineOffset:3}}>email Jess at jessgoodvibesonly@gmail.com</a> to arrange your personal welcome and first session.</p>
-          <a href="https://buy.stripe.com/28EcN51EEdCQe6q7iF4AU08" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"#e9c28e",color:"#1b1720",padding:"14px 22px",borderRadius:40,textDecoration:"none",fontFamily:"sans-serif",fontWeight:700,marginTop:10}}>JOIN THE INNER CIRCLE · CA$33 / MONTH</a>
+          <a href="https://buy.stripe.com/7sY4gz6YY42g9QaeL74AU0o" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"#e9c28e",color:"#1b1720",padding:"14px 22px",borderRadius:40,textDecoration:"none",fontFamily:"sans-serif",fontWeight:700,marginTop:10}}>JOIN THE INNER CIRCLE · CA$11 / MONTH</a>
         </div>
       </section>
       <section style={{margin:"45px 0 55px"}}>

@@ -1,3 +1,4 @@
+import { benefits, price, checkout, signup } from "./inner-circle/offer";
 import Image from "next/image";
 import ArtworkGallery from "./components/ArtworkGallery";
 import jessImage from "../public/earth-school-jess.webp";
@@ -382,10 +383,10 @@ export default function Home() {
             <p style={{fontSize:"0.82rem",opacity:0.85,marginTop:"8px"}}>Choose your date &amp; time · Pay $111 CAD to confirm on Calendly</p>
           </article>
           <article style={{border:"1px solid rgba(221,183,128,.65)",borderRadius:"20px",padding:"22px",background:"linear-gradient(130deg,rgba(31,73,83,.85),rgba(27,30,61,.94))",color:"#fff3e4",boxShadow:"0 8px 30px #0002"}}>
-            <p style={{fontSize:"0.75rem",letterSpacing:"0.13em",fontFamily:"sans-serif",color:"#ffdda3",margin:"0 0 8px"}}>PRIVATE MONTHLY MENTORSHIP</p>
+            <p style={{fontSize:"0.75rem",letterSpacing:"0.13em",fontFamily:"sans-serif",color:"#ffdda3",margin:"0 0 8px"}}>MONTHLY GROUP MEMBERSHIP</p>
             <h2 style={{fontSize:"clamp(1.35rem,2vw,1.7rem)",margin:"0 0 8px",color:"inherit"}}>EARTH SCHOOL · The Inner Circle</h2>
-            <p style={{fontSize:"1.2rem",fontWeight:700,margin:"8px 0",color:"#ffe1ac"}}>CA$33 / month · Personal guidance</p>
-            <p style={{fontSize:"0.95rem",lineHeight:1.6}}>Four private video calls, two-way voice transmissions and messages between sessions within agreed communication hours, plus practical support.</p>
+            <p style={{fontSize:"1.2rem",fontWeight:700,margin:"8px 0",color:"#ffe1ac"}}>{price}</p>
+            <p style={{fontSize:"0.95rem",lineHeight:1.6}}>{benefits}</p>
             <a href="/inner-circle" style={{display:"inline-block",marginTop:"10px",padding:"12px 18px",borderRadius:"99px",background:"#f5d39c",color:"#211724",fontWeight:700,textDecoration:"none"}}>Explore Membership ↗</a>
           </article>
         </div>
@@ -514,13 +515,13 @@ export default function Home() {
 
       </div>
       <section id="inner-circle" className="glass section" aria-labelledby="inner-circle-title" style={{textAlign:"center",border:"1px solid rgba(226,186,144,.38)"}}>
-        <p className="chapter-label">EARTH SCHOOL · MONTHLY SPIRITUAL MENTORSHIP</p>
+        <p className="chapter-label">EARTH SCHOOL · MONTHLY GROUP MEMBERSHIP</p>
         <h2 id="inner-circle-title">THE INNER CIRCLE</h2>
         <p style={{fontSize:"1.3rem",fontStyle:"italic"}}>The art of remembering who you are.</p>
-        <p className="section-text">Join THE HIGH PRIESTjESS for private monthly consciousness mentorship: four one-to-one video calls, two-way voice transmissions and ongoing messages between sessions within agreed communication hours, and personalized real-world practices. All levels of awareness welcome.</p>
-        <p style={{fontSize:"1.2rem",fontWeight:700,margin:"1.2rem auto"}}>CA$33 / month · Monthly subscription</p>
-        <p>The Inner Circle is your private monthly mentorship · Separate from one-time readings</p>
-        <div className="cta-row"><a className="btn" href="/inner-circle">Explore the Inner Circle ↗</a><a className="btn secondary" href="https://buy.stripe.com/28EcN51EEdCQe6q7iF4AU08" target="_blank" rel="noopener noreferrer">Join Now · Secure Checkout ↗</a></div>
+        <p className="section-text">{benefits}</p>
+        <p style={{fontSize:"1.2rem",fontWeight:700,margin:"1.2rem auto"}}>{price}</p>
+        <p>One-time readings are booked separately.</p>
+        <div className="cta-row"><a className="btn" href="/inner-circle">Explore the Inner Circle ↗</a><a className="btn secondary" href={checkout} aria-label={signup + ". " + benefits + " Opens Stripe in a new tab."} target="_blank" rel="noopener noreferrer">{signup} ↗</a></div>
       </section>
 
       <section id="art" className="art-showcase" aria-labelledby="art-showcase-title">

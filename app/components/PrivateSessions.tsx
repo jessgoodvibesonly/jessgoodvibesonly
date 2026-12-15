@@ -1,8 +1,7 @@
+import { benefits, price, checkout, signup } from "../inner-circle/offer";
 // Clients select a time and complete payment together in Calendly.
 const bookingUrl =
   "https://calendly.com/aspiritualwarriorspath/intuitive-clarity-reading-for-entrepreneurs-creators";
-const monthlyMentorshipPaymentUrl =
-  "https://buy.stripe.com/28EcN51EEdCQe6q7iF4AU08";
 
 function enquiryUrl(subject: string, body: string) {
   return `mailto:jessgoodvibesonly@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -10,7 +9,7 @@ function enquiryUrl(subject: string, body: string) {
 
 const membershipEnquiryUrl = enquiryUrl(
   "EARTH SCHOOL Inner Circle membership question",
-  "Hi Jess,\n\nI have a question about the EARTH SCHOOL Inner Circle private monthly mentorship.\n\nMy name: \nMy question: \n",
+  "Hi Jess,\n\nI have a question about the EARTH SCHOOL Inner Circle group membership.\n\nMy name: \nMy question: \n",
 );
 
 export function PrivateSessions() {
@@ -23,7 +22,7 @@ export function PrivateSessions() {
         <h2 id="private-sessions-title" style={{ maxWidth: "18ch" }}>Three ways to explore <span className="color-pop pop-yellow">the extraordinary.</span></h2>
         <div className="private-introduction">
           <p>What if one conversation, one new perspective, or one extraordinary day could change the way you see everything?</p>
-          <p>Private intuitive readings, one-to-one spiritual mentorship and in-person EARTH SCHOOL days — exploring consciousness, simulation theory, neuroscience, ancient wisdom and the Art of Conscious Programming.</p>
+          <p>Private intuitive readings, the Inner Circle group membership and in-person EARTH SCHOOL days — exploring consciousness, simulation theory, neuroscience, ancient wisdom and the Art of Conscious Programming.</p>
         </div>
         <p className="private-credibility">Rev. Dr. Jess ☮️ brings decades of spiritual teaching, intuitive exploration, hypnotherapy and creative education into meaningful, open-minded experiences.</p>
         <p className="private-signature">Believe it to see it.</p>
@@ -46,18 +45,17 @@ export function PrivateSessions() {
 
         <article className="service-card">
           <div className="service-card-marker" aria-hidden="true"><span>02</span></div>
-          <p className="service-label">Personal support · meaningful change</p>
+          <p className="service-label">Monthly group membership</p>
           <h3>EARTH SCHOOL | <span className="color-pop pop-cyan">THE INNER CIRCLE</span></h3>
-          <p className="service-description"><strong>What if you had a guide in your corner as you practice seeing life differently?</strong> Go beyond the occasional conversation: explore simulation theory, consciousness, neuroscience, ancient wisdom, intuition and the Art of Conscious Programming — then apply it to real life through personalized reflection, habits and action.</p>
-          <p className="service-description"><strong>Private monthly Inner Circle membership:</strong> four private video calls, frequent two-way voice transmissions and messages between sessions, plus personalized real-life practices — grounding, breathwork, movement, reflective audio, healthy boundaries and conscious choices adapted to your needs and abilities.</p>
-          <p className="service-description"><strong>Prepare the biological space suit.</strong> Jess uses the image of a 1,000-watt bulb in a 100-watt socket to explore a powerful question: as your vision grows, are your habits, nervous system and support structures ready to hold it? It’s a metaphor for building capacity through practice, not a scientific measurement of energy or frequency.</p>
-          <p className="service-description">This is ongoing, individualized guidance with clear communication hours, not 24/7 availability. Contact Jess with questions about scheduling, availability and fit before subscribing.</p>
+          <p className="service-description"><strong>{price}</strong></p>
+          <p className="service-description">{benefits}</p>
+          <p className="service-description">Gather with Jess and the group to reflect on everyday life. Between gatherings, listen to Jess’s voice transmissions at your own pace.</p>
           <div style={{ display: "grid", gap: ".75rem", marginTop: "1.4rem" }}>
             <a className="btn service-booking-button" href="/inner-circle">Explore The Inner Circle <span aria-hidden="true">↗</span></a>
-            <a className="btn service-booking-button" href={monthlyMentorshipPaymentUrl} target="_blank" rel="noopener noreferrer" aria-label="Subscribe to the Inner Circle private monthly mentorship through secure Stripe checkout (opens in a new tab)">Join The Inner Circle · Stripe <span aria-hidden="true">↗</span></a>
+            <a className="btn service-booking-button" href={checkout} target="_blank" rel="noopener noreferrer" aria-label={signup + ". " + benefits + " Opens Stripe in a new tab."}>{signup} <span aria-hidden="true">↗</span></a>
             <a className="btn service-booking-button" href={membershipEnquiryUrl}>Questions About Membership? <span aria-hidden="true">↗</span></a>
           </div>
-          <p className="service-support">This is the same private monthly membership described on The Inner Circle page, not a second subscription. Stripe shows the billing price and terms before payment; questions open an email draft.</p>
+          <p className="service-support">Review the monthly subscription in Stripe before you join.</p>
         </article>
 
         <article className="service-card">

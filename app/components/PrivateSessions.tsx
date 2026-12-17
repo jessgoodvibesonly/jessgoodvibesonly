@@ -19,10 +19,10 @@ export function PrivateSessions() {
       <div className="vision-orbit vision-orbit-two" aria-hidden="true" />
       <div className="private-sessions-copy" style={{ marginBottom: "2.5rem" }}>
         <p className="private-eyebrow">WORK WITH REV. DR. JESS</p>
-        <h2 id="private-sessions-title" style={{ maxWidth: "18ch" }}>Three ways to explore <span className="color-pop pop-yellow">the extraordinary.</span></h2>
+        <h2 id="private-sessions-title" style={{ maxWidth: "18ch" }}>Explore <span className="color-pop pop-yellow">the extraordinary.</span></h2>
         <div className="private-introduction">
           <p>What if one conversation, one new perspective, or one extraordinary day could change the way you see everything?</p>
-          <p>Private intuitive readings, the Inner Circle group membership and in-person EARTH SCHOOL days — exploring consciousness, simulation theory, neuroscience, ancient wisdom and the Art of Conscious Programming.</p>
+          <p>Private intuitive readings and the Inner Circle group membership — exploring consciousness, simulation theory, neuroscience, ancient wisdom and the Art of Conscious Programming.</p>
         </div>
         <p className="private-credibility">Rev. Dr. Jess ☮️ brings decades of spiritual teaching, intuitive exploration, hypnotherapy and creative education into meaningful, open-minded experiences.</p>
         <p className="private-signature">Believe it to see it.</p>
@@ -58,18 +58,7 @@ export function PrivateSessions() {
           <p className="service-support">Review the monthly subscription in Stripe before you join.</p>
         </article>
 
-        <article className="service-card">
-          <div className="service-card-marker" aria-hidden="true"><span>03</span></div>
-          <p className="service-label">In person · Charlottetown</p>
-          <h3><span className="color-pop pop-blue">EARTH SCHOOL</span> Days</h3>
-          <p className="service-description"><strong>What if reality isn’t quite what you think it is?</strong> Join Rev. Dr. Jess for a remarkable day exploring simulation theory, consciousness, ancient wisdom, neuroscience and conscious programming — plus real-world EARTH SCHOOL practices to help prepare your biological space suit for the changes you want to make.</p>
-          <ul className="service-details" aria-label="Event details"><li>10 AM–7 PM</li><li>10 places</li><li>$333 CAD</li></ul>
-          <div style={{ display: "grid", gap: ".75rem" }}>
-            <a className="btn service-booking-button" href="/earth-school-mens-day">Men’s Day · November 28 <span aria-hidden="true">↗</span></a>
-            <a className="btn service-booking-button" href="/earth-school-womens-day">Women’s Day · December 5 <span aria-hidden="true">↗</span></a>
-          </div>
-          <p className="service-support">Food and refreshments included. Explore either retreat page and book your place through secure Stripe checkout.</p>
-        </article>
+
       </div>
     </section>
   );

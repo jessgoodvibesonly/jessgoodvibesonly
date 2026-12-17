@@ -1,0 +1,150 @@
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  background: #121b2c;
+  color: #fdf6ee;
+  border: 1px solid #506277;
+  border-radius: 22px;
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-width: 0;
+}
+
+.featureCopy {
+  align-self: center;
+  padding: clamp(20px, 3.5vw, 54px);
+}
+
+.featureCopy h1 {
+  margin: .35em 0;
+  color: inherit;
+  font-size: clamp(2rem, 4vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+
+.featureCopy > p:not(.label), .bookings article > p:not(.label) {
+  max-width: 42ch;
+  line-height: 1.55;
+}
+
+.label {
+  margin: 0;
+  color: #f8cc9a;
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.playActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin-top: 1.25rem;
+}
+
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .7rem 1.05rem;
+  border: 1px solid #f8cc9a;
+  border-radius: 999px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.primary {
+  background: #ffd59f;
+  color: #1b2031;
+}
+
+.secondary {
+  color: #fff3e2;
+}
+
+.primary:hover, .secondary:hover {
+  background: #fff0d3;
+  color: #1b2031;
+}
+
+.primary:focus-visible, .secondary:focus-visible {
+  outline: 2px solid #9fe4f6;
+  outline-offset: 4px;
+}
+
+.islandCode {
+  font-size: .87rem;
+}
+
+.islandCode strong {
+  display: block;
+  color: #ffe1b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.bookings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 26px;
+}
+
+.bookings article {
+  padding: clamp(18px, 2.5vw, 28px);
+  border: 1px solid #667083;
+  border-radius: 18px;
+  background: #20263b;
+  color: #fdf6ee;
+}
+
+.bookings article:nth-child(2) {
+  background: #233635;
+}
+
+.bookings h2 {
+  margin: .3em 0;
+  color: inherit;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+}
+
+@media (max-width: 760px) {
+  .feature, .bookings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artwork {
+    height: auto;
+  }
+
+  .featureCopy h1 {
+    font-size: clamp(1.85rem, 7vw, 2.6rem);
+  }
+}
+
+.serviceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+}
+
+.serviceActions > a:not(.secondary), .serviceDetail {
+  color: #fff3e2;
+  text-underline-offset: .18em;
+}
+
+.serviceDetail {
+  display: inline-block;
+  margin-top: .65rem;
+}

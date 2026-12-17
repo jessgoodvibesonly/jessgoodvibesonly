@@ -32,15 +32,15 @@ export default function WeddingEnquiry() {
     <h3>Send a wedding enquiry</h3>
     {status !== 'success' && <form onSubmit={submit}>
       <div className="enquiry-fields">
-        <label>Your name<input name="name" autoComplete="name" maxLength={100} required /></label>
+        <label>Your names<input name="name" maxLength={100} required /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
         <label>Preferred date or dates<input name="date" maxLength={100} /></label>
         <label>Number of guests<input name="guests" inputMode="numeric" maxLength={30} /></label>
       </div>
-      <label>Tell Jess what you have in mind<textarea name="message" rows={5} maxLength={3000} required /></label>
+      <label>What do you envision for your ceremony?<textarea name="message" rows={5} maxLength={3000} required /></label>
       <div className="enquiry-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="enquiry-consent"><input name="consent" type="checkbox" required />I agree to Jess using these details to respond to my enquiry.</label>
-      <p className="enquiry-privacy">Your details are stored privately for Jess to review. Please include only information needed for your ceremony enquiry.</p>
+      <p className="enquiry-privacy">Your details are stored privately and sent to Jess so she can reply. Please include only information needed for your ceremony enquiry.</p>
       <button className="ceremony-button" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending…':'Send wedding enquiry'}</button>
     </form>}
     <p role={status==='error'?'alert':'status'} aria-live="polite">{notice}</p>

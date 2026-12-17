@@ -35,6 +35,7 @@ export default function InnerCircle() {
           <p style={{fontFamily:"sans-serif",fontSize:17,lineHeight:1.6}}>{benefits}</p>
           <p style={{fontSize:14,lineHeight:1.7,opacity:.85,marginTop:18}}>Review your monthly subscription in Stripe before you join.</p>
           <a href={checkout} aria-label={signup + ". " + benefits + " Opens Stripe in a new tab."} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"#e9c28e",color:"#1b1720",padding:"14px 22px",borderRadius:40,textDecoration:"none",fontFamily:"sans-serif",fontWeight:700,marginTop:10}}>{signup}</a>
+          <p style={{fontSize:16,marginTop:24}}><Link href="/inner-circle/members" style={{color:"#e8cd9c"}}>Member sign-in and renewal settings</Link></p>
         </div>
       </section>
       <section style={{margin:"45px 0 55px"}}>

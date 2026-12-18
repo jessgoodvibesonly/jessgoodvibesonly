@@ -1,3 +1,4 @@
+import { configured } from "./discord";
 import { randomBytes } from "node:crypto";
 import { sky } from "./sky";
 import type { Library, Entry } from "./library";
@@ -123,7 +124,7 @@ export function room(lib: Library, membership: string) {
   <section><span class="kicker">${icon("M2 5h20v14H2zM2 5l10 8 10-8")} From Jess</span><h2>Announcements</h2>${news.map((e) => "<article>" + copy(e) + "</article>").join("") || soon("Look here for notes and updates from Jess.")}</section>
   </div><div class="stack">
   <section id="gather"><span class="kicker">${icon("M3 5h18v16H3z M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2")} On the calendar</span><h2>Live gatherings</h2>${dates.map((e) => `<article>${copy(e)}<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(e.url)}">Join gathering ↗</a></article>`).join("") || soon("Your next live date and private joining link will appear here.")}</section>
-  <section class="community" id="community"><span class="kicker">${icon("M3 4h18v13H9l-6 4z M8 10h.1M12 10h.1M16 10h.1")} Community</span><h2>Private Discord</h2>${community ? `<p>${esc(community.body) || "Continue the conversation between gatherings."}</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(community.url)}">Join our Discord ↗</a>` : soon("Your invitation to our private community will be here.")}</section>
+  <section class="community" id="community"><span class="kicker">${icon("M3 4h18v13H9l-6 4z M8 10h.1M12 10h.1M16 10h.1")} Community</span><h2>EARTH SCHOOL Discord</h2>${community ? `<p>${esc(community.body) || "Continue the conversation between gatherings."}</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(community.url)}">Join our Discord ↗</a>${configured() ? '<p>Already joined? Connect your Discord account once to unlock the private channels while your membership is active.</p><a class="btn" href="/inner-circle/discord?start=1">Connect Discord</a>' : ""}` : soon("Your invitation to our private community will be here.")}</section>
   <section id="membership"><span class="kicker">${icon("M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0")} Your account</span><h2>Membership</h2>${membership}</section>
   </div></div>`;
 }

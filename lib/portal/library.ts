@@ -25,9 +25,16 @@ export async function library(): Promise<Library> {
   const r = await get(path, { access: "private", useCache: false });
   if (!r) return { entries: [], revision: "" };
   if (r.statusCode !== 200) throw Error("Storage");
+  // Compressed JSON can carry a weak ETag. Blob writes require the matching strong tag.
+  let revision = r.blob.etag;
+  if (revision.startsWith("W/")) {
+    const current = await head(path);
+    if ("W/" + current.etag !== revision) throw Error("Library changed");
+    revision = current.etag;
+  }
   return {
     entries: await new Response(r.stream).json(),
-    revision: r.blob.etag,
+    revision,
   };
 }
 function partPath(file: string, index: number) {

@@ -12,7 +12,16 @@ const db = new Map(),
     RESEND_API_KEY: "fixture",
     BLOB_READ_WRITE_TOKEN: "fixture",
   };
+const roleCalls = [],
+  uid = "123456789012345678",
+  role = "234567890123456789";
 const blob = {
+  list: async ({ prefix }) => ({
+    hasMore: false,
+    blobs: [...db.keys()]
+      .filter((k) => k.startsWith(prefix))
+      .map((pathname) => ({ pathname })),
+  }),
   head: async (k) => ({ size: db.get(k).byteLength }),
   get: async (k) =>
     db.has(k)
@@ -74,6 +83,20 @@ const invoice = {
 };
 let fail = false;
 async function fake(url, opts) {
+  if (url === "https://discord.com/api/v10/oauth2/token")
+    return Response.json({ access_token: "mock" });
+  if (url === "https://discord.com/api/v10/users/@me")
+    return Response.json({ id: uid });
+  if (url.startsWith("https://discord.com/")) {
+    const path =
+      "https://discord.com/api/v10/guilds/1525224900766339253/members/" + uid;
+    assert.equal(opts.headers.Authorization, "Bot mock");
+    if (url === path && opts.method === "GET")
+      return Response.json({ user: { id: uid } });
+    assert.equal(url, path + "/roles/" + role);
+    roleCalls.push(opts.method);
+    return new Response(null, { status: 204 });
+  }
   if (url === "https://api.resend.com/emails") {
     if (fail) return new Response(null, { status: 500 });
     out.push(JSON.parse(opts.body));
@@ -118,7 +141,8 @@ function load(file) {
 const c = load("lib/circle.ts");
 modules["../../../lib/circle"] = modules["../../../../lib/circle"] = c;
 modules["../circle"] = c;
-for (const name of ["sky", "library", "view", "editor", "owner"])
+modules["../../../../lib/portal/discord"] = load("lib/portal/discord.ts");
+for (const name of ["discord", "sky", "library", "view", "editor", "owner"])
   modules["./" + name] = modules["../../../lib/portal/" + name] = load(
     "lib/portal/" + name + ".ts",
   );
@@ -354,6 +378,41 @@ const view = async (token) =>
   console.log(
     "Passed: owner-only access, single-use link, editor, announcements, calendar, Discord, upload, seeking, archive, hiding and sign-out.",
   );
+  Object.assign(env, {
+    CIRCLE_DISCORD_CLIENT: uid,
+    CIRCLE_DISCORD_SECRET: "mock",
+    CIRCLE_DISCORD_ROLE: role,
+    CIRCLE_DISCORD_TOKEN: "mock",
+  });
+  modules["../../../lib/portal/discord"] = modules["./discord"];
+  const discordRoute = load("app/inner-circle/discord/route.ts");
+  const callback = (args, nonce = "") =>
+    discordRoute.GET({
+      url: new URL("/inner-circle/discord?" + args, c.home).href,
+      cookies: {
+        get: (k) => ({ value: k === "__Host-circle" ? token : nonce }),
+      },
+    });
+  const start = await callback("start=1");
+  assert.equal(start.status, 302);
+  const authUrl = new URL(start.headers.get("location"));
+  assert.equal(authUrl.searchParams.get("scope"), "identify");
+  const nonce = start.headers.get("set-cookie").split(";")[0].split("=")[1];
+  const args = "code=test&state=" + authUrl.searchParams.get("state");
+  assert.equal((await callback(args, "wrong")).status, 403);
+  assert.deepEqual(roleCalls, []);
+  assert.equal((await callback(args, nonce)).status, 200);
+  assert.deepEqual(roleCalls, ["PUT"]);
+  await event("customer.subscription.deleted", sub, 400, now, false);
+  await event("customer.subscription.updated", { ...sub, id: "sub_unrelated", items: {data: []} });
+  assert.deepEqual(roleCalls, ["PUT"]);
+  sub.status = "past_due";
+  await event("customer.subscription.updated", sub);
+  assert.equal(roleCalls.at(-1), "DELETE");
+  sub.status = "active";
+  await event("invoice.paid", invoice);
+  assert.equal(roleCalls.at(-1), "PUT");
+  roleCalls.length = 0;
   const stop = { action: "confirm-stop", subscription: id };
   assert.equal((await post(stop, token, "https://other.example")).status, 403);
   assert.equal(
@@ -371,10 +430,16 @@ const view = async (token) =>
   assert.match(out.at(-1).subject, /scheduled/);
   assert.match(await view(token), /Renewal stopped/);
   assert.match(await view(token), /example.org\/event/);
+  assert.deepEqual(roleCalls, ["PUT"]);
   sub.status = "canceled";
   assert.equal((await playback(token, range)).status, 403);
   await event("customer.subscription.deleted", sub);
   assert.match(out.at(-1).subject, /ended/);
+  assert.deepEqual(roleCalls, ["PUT", "DELETE"]);
+  assert.equal((await callback("start=1")).status, 403);
+  console.log(
+    "Passed: Discord account binding, wrong state, unrelated events, past due, recovery, scheduled cancellation and role removal.",
+  );
   assert.doesNotMatch(
     await view(token),
     /example.org\/event|inner-circle\/audio/,

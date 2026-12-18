@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
       content,
       200,
       m.name ? "Welcome, " + m.name + "." : "Welcome back.",
-      "A quiet place to listen, gather and remember.",
+      "Your recordings, gatherings and community are all here.",
       memberNav,
     );
   } catch {

@@ -11,11 +11,13 @@ const db = new Map(),
     CIRCLE_STRIPE_KEY: "fixture",
     RESEND_API_KEY: "fixture",
     BLOB_READ_WRITE_TOKEN: "fixture",
-    CIRCLE_VOICE_URL: "https://example.org/audio",
-    CIRCLE_GATHERING_URL: "https://example.org/event",
   };
 const blob = {
-  get: async (k) => (db.has(k) ? { statusCode: 200, stream: db.get(k) } : null),
+  head: async (k) => ({ size: db.get(k).byteLength }),
+  get: async (k) =>
+    db.has(k)
+      ? { statusCode: 200, blob: { etag: "revision" }, stream: db.get(k) }
+      : null,
   put: async (k, v, opts) => {
     assert.equal(opts.access, "private");
     if (db.has(k) && !opts.allowOverwrite) throw Error("Conflict");
@@ -115,6 +117,11 @@ function load(file) {
 }
 const c = load("lib/circle.ts");
 modules["../../../lib/circle"] = modules["../../../../lib/circle"] = c;
+modules["../circle"] = c;
+for (const name of ["sky", "library", "view", "editor", "owner"])
+  modules["./" + name] = modules["../../../lib/portal/" + name] = load(
+    "lib/portal/" + name + ".ts",
+  );
 const hook = load("app/api/inner-circle/stripe/route.ts"),
   page = load("app/inner-circle/members/route.ts");
 async function event(
@@ -198,13 +205,155 @@ const view = async (token) =>
   const cookie = login.headers.get("set-cookie");
   assert.match(cookie, /Secure; HttpOnly/);
   const token = cookie.split(";")[0].split("=")[1];
-  assert.doesNotMatch(await view(""), /example.org\/audio/);
-  assert.match(await view(token), /example.org\/audio/);
+  assert.doesNotMatch(await view(""), /inner-circle\/audio/);
+
   await c.recover("nobody@example.org");
   assert.equal(out.length, 3);
   await c.recover("Sam@example.org");
   await c.recover("sam@example.org");
   assert.equal(out.length, 4);
+  assert.equal(((await view(token)).match(/Coming Soon/g) || []).length, 5);
+  const owner = modules["../../../lib/portal/owner"],
+    lib = modules["../../../lib/portal/library"];
+  const admin = load("app/inner-circle/admin/route.ts"),
+    audio = load("app/inner-circle/audio/route.ts");
+  const cookies = (editor, member) => ({
+    get: (k) => ({ value: k === owner.adminCookie ? editor : member }),
+  });
+  const update = async (data, editor = "", member = "") =>
+    admin.POST(
+      Object.assign(
+        new Request(owner.adminHome, {
+          method: "POST",
+          headers: {
+            origin: new URL(c.home).origin,
+            accept: "application/json",
+          },
+          body: new URLSearchParams(data),
+        }),
+        { cookies: cookies(editor, member) },
+      ),
+    );
+  assert.equal((await update({ action: "publish" }, "", token)).status, 403);
+  await owner.requestOwner("stranger@example.org");
+  assert.equal(out.length, 4);
+  await owner.requestOwner("jessgoodvibesonly@gmail.com");
+  const adminKey = out.at(-1).text.split("#")[1].split("\n")[0];
+  const session = await owner.exchange(adminKey);
+  assert.ok(await owner.isOwner(session));
+  assert.equal(await owner.exchange(adminKey), null);
+  assert.equal(await owner.isOwner(token), false);
+  const adminPage = await admin.GET({
+    url: owner.adminHome,
+    cookies: cookies(session, ""),
+  });
+  const adminHtml = await adminPage.text();
+  assert.ok(adminHtml.includes("Publish now"));
+  new Function(
+    adminHtml
+      .split('<script nonce="')[1]
+      .split('">')
+      .slice(1)
+      .join('">')
+      .split("</script>")[0],
+  );
+  const publish = async (data, expect = 200) => {
+    const saved = await update(
+      { action: "publish", revision: (await lib.library()).revision, ...data },
+      session,
+    );
+    assert.equal(saved.status, expect, await saved.text());
+  };
+  await publish({
+    kind: "news",
+    date: "2026-12-17",
+    title: "Welcome",
+    body: "<script>test</script>",
+  });
+  await publish({
+    kind: "live",
+    title: "Gathering",
+    date: "2099-10-01T13:30Z",
+    url: "https://example.org/event",
+  });
+  await publish({ kind: "discord", url: "https://example.org/invalid" }, 409);
+  await publish({ kind: "discord", url: "https://discord.gg/testsample" });
+  await publish(
+    {
+      kind: "live",
+      title: "Bad",
+      date: "2099-10-01T13:30Z",
+      url: "javascript:alert(0)",
+    },
+    409,
+  );
+  for (let n = 1; n <= 2; n++) {
+    const file = crypto.randomUUID(),
+      size = lib.chunkSize + 300;
+    const data = Buffer.alloc(size, 65);
+    data.write("ID3");
+    data.write("seek", lib.chunkSize - 2);
+    for (let i = 0; i < 2; i++) {
+      const req = new Request(
+        owner.adminHome + "?file=" + file + "&part=" + i,
+        {
+          method: "POST",
+          headers: {
+            Origin: new URL(c.home).origin,
+            "Content-Type": "application/octet-stream",
+          },
+          body: data.subarray(i * lib.chunkSize, (i + 1) * lib.chunkSize),
+        },
+      );
+      assert.equal(
+        (
+          await admin.POST(
+            Object.assign(req, { cookies: cookies(session, "") }),
+          )
+        ).status,
+        204,
+      );
+    }
+    await publish({
+      kind: "voice",
+      title: "Listen " + n,
+      date: "2026-12-1" + n,
+      file,
+      size,
+      format: "mp3",
+    });
+  }
+  const latest = (await lib.library()).entries[0];
+  const playback = async (member, range) =>
+    audio.GET(
+      Object.assign(
+        new Request("https://example.org/inner-circle/audio?id=" + latest.id, {
+          headers: { Range: range },
+        }),
+        { cookies: cookies("", member) },
+      ),
+    );
+  const range = "bytes=" + (lib.chunkSize - 2) + "-" + (lib.chunkSize + 1);
+  assert.equal((await playback("", range)).status, 403);
+  const sample = await playback(token, range);
+  assert.equal(sample.status, 206);
+  assert.equal(await sample.text(), "seek");
+  assert.equal((await playback(token, "bytes=99999999-")).status, 416);
+  const filled = await view(token);
+  assert.ok(
+    filled.includes("discord.gg/testsample") &&
+      filled.includes("&lt;script&gt;test") &&
+      filled.includes("example.org/event"),
+  );
+  assert.ok(filled.indexOf("Listen 2") < filled.indexOf("Listen 1"));
+  await publish({ id: latest.id, kind: "voice", action: "toggle" });
+  assert.equal((await playback(token, range)).status, 404);
+  await publish({ id: latest.id, kind: "voice", action: "toggle" });
+  await owner.revoke(session);
+  assert.equal(await owner.isOwner(session), false);
+  console.log(
+    "Passed: owner-only access, single-use link, editor, announcements, calendar, Discord, upload, seeking, archive, hiding and sign-out.",
+  );
   const stop = { action: "confirm-stop", subscription: id };
   assert.equal((await post(stop, token, "https://other.example")).status, 403);
   assert.equal(
@@ -223,11 +372,12 @@ const view = async (token) =>
   assert.match(await view(token), /Renewal stopped/);
   assert.match(await view(token), /example.org\/event/);
   sub.status = "canceled";
+  assert.equal((await playback(token, range)).status, 403);
   await event("customer.subscription.deleted", sub);
   assert.match(out.at(-1).subject, /ended/);
   assert.doesNotMatch(
     await view(token),
-    /example.org\/event|example.org\/audio/,
+    /example.org\/event|inner-circle\/audio/,
   );
   console.log(
     "Passed: signed webhook, retries, exclusions, first and renewal mail, access, recovery, cancellation, expiration.",

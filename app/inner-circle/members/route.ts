@@ -1,4 +1,5 @@
-import { randomBytes } from "node:crypto";
+import { page, room, logout, memberNav } from "../../../lib/portal/view";
+import { library } from "../../../lib/portal/library";
 import { NextRequest } from "next/server";
 import { after } from "next/server";
 import {
@@ -13,43 +14,8 @@ import {
 
 export const runtime = "nodejs";
 const cookie = "__Host-circle";
-const help =
-  '<a href="mailto:jessgoodvibesonly@gmail.com">Email Jess for help</a>';
-const logout =
-  '<form method="post"><button name="action" value="logout">Sign out</button></form>';
 const access =
   '<form method="post"><label for="address">Email used at checkout</label><input id="address" type="email" autocomplete="email" name="email" required maxlength="254"><button name="action" value="request">Email me a private link</button></form>';
-function page(content: string, status = 200) {
-  const nonce = randomBytes(18).toString("base64");
-  return new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Inner Circle · EARTH SCHOOL</title>
-  <style nonce="${nonce}">
-  *{box-sizing:border-box}body{background:radial-gradient(circle at 80% 0%,#49315c,transparent 45%),radial-gradient(circle at 0 50%,#233f48,transparent 50%),#11121b;min-height:100vh;margin:0;color:#f6ebdd;font:18px/1.6 Georgia,serif}
-  main{max-width:640px;padding:8vh 22px;margin:auto}header{font:13px Arial;letter-spacing:4px;color:#e9c28e}h1{font-size:clamp(38px,8vw,62px);font-weight:400;line-height:1.05}h2{font-weight:400;font-size:26px;margin-top:0}
-  a{color:#ead3aa;text-underline-offset:4px}section{padding:24px;margin:24px 0;border:1px solid #be987699;border-radius:20px;background:#ffffff08}
-  input,button{display:block;font:16px Arial;padding:14px 18px;margin:12px 0;border:none;border-radius:12px}input{width:100%}button{cursor:pointer;background:#e9c28e;color:#191721;font-weight:bold;border-radius:40px}footer,form{font:16px/1.6 Arial}footer{margin-top:36px}summary{cursor:pointer}
-  </style></head><body><main><header>EARTH SCHOOL</header><h1>The Inner Circle</h1>
-  <script nonce="${nonce}">if(location.hash.length>1){const key=location.hash.slice(1);history.replaceState(null,'',location.pathname);const form=document.createElement('form');form.method='post';for(const [name,value] of [['action','login'],['key',key]]){const i=document.createElement('input');i.type='hidden';i.name=name;i.value=value;form.append(i)}document.body.append(form);form.submit()}</script>
-  <noscript>Enable JavaScript to open an emailed sign-in link.</noscript>
-  ${content}<footer>${help} &nbsp; · &nbsp; <a href="/inner-circle">Membership details</a></footer></main></body></html>`,
-    {
-      status,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "private, no-store",
-        "Referrer-Policy": "no-referrer",
-        "X-Robots-Tag": "noindex, nofollow",
-        "Content-Security-Policy":
-          "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'nonce-" +
-          nonce +
-          "'; style-src 'nonce-" +
-          nonce +
-          "'",
-      },
-    },
-  );
-}
 function refresh(value?: string) {
   const headers = new Headers({ Location: home, "Cache-Control": "no-store" });
   if (value !== undefined)
@@ -62,27 +28,6 @@ function refresh(value?: string) {
         (value ? 604800 : 0),
     );
   return new Response(null, { status: 303, headers });
-}
-function benefit(
-  title: string,
-  url: string | undefined,
-  empty: string,
-  label: string,
-) {
-  const safe = url && /^https:\/\/[^"'< >]+$/.test(url);
-  return (
-    "<section><h2>" +
-    title +
-    "</h2>" +
-    (safe
-      ? '<a rel="noreferrer" href="' +
-        url.replaceAll("&", "&amp;") +
-        '">' +
-        label +
-        "</a>"
-      : empty) +
-    "</section>"
-  );
 }
 const unavailable = () =>
   page(
@@ -98,7 +43,7 @@ export async function GET(req: NextRequest) {
     );
     if (!m)
       return page(
-        "<p>Welcome. Use your checkout email to access your monthly gatherings, weekly voice transmissions and renewal settings.</p><section>" +
+        "<section class='narrow'><h2>Member sign-in</h2><p>Use your checkout email to access gatherings, recordings and renewal settings.</p>" +
           access +
           "</section>",
       );
@@ -113,28 +58,30 @@ export async function GET(req: NextRequest) {
       : m.ending
         ? "Renewal stopped · Ends " + dateLabel(m.end)
         : "Current period ends " + dateLabel(m.end);
-    const benefits = m.active
-      ? benefit(
-          "Monthly gathering",
-          process.env.CIRCLE_GATHERING_URL,
-          "The next gathering link hasn’t been posted yet.",
-          "Open gathering details",
-        ) +
-        benefit(
-          "Weekly voice transmissions",
-          process.env.CIRCLE_VOICE_URL,
-          "Your next voice transmission hasn’t been posted yet.",
-          "Listen to the transmissions",
-        )
-      : "";
     const cancel =
       ended || m.ending
         ? ""
-        : '<section><details><summary>Cancel membership</summary><p>Stop the next renewal? Paid access continues until the end of the current period. This applies only to The Inner Circle.</p><form method="post"><input type="hidden" name="subscription" value="' +
+        : '<details><summary>Cancel membership</summary><p>Stop the next renewal? Paid access continues until the end of the current period. This applies only to The Inner Circle.</p><form method="post"><input type="hidden" name="subscription" value="' +
           m.id +
-          '"><button name="action" value="confirm-stop">Confirm and stop renewal</button></form></details></section>';
+          '"><button name="action" value="confirm-stop">Confirm and stop renewal</button></form></details>';
+    const account =
+      '<p class="sub">' + status + "<br>" + renewal + "</p>" + cancel + logout;
+    if (!m.active)
+      return page('<section class="narrow">' + account + "</section>");
+    const content = await library()
+      .then((lib) => room(lib, account))
+      .catch(
+        () =>
+          "<section>Content is temporarily unavailable. Please try again later.</section><section>" +
+          account +
+          "</section>",
+      );
     return page(
-      "<p>" + status + "<br>" + renewal + "</p>" + benefits + cancel + logout,
+      content,
+      200,
+      m.name ? "Welcome, " + m.name + "." : "Welcome back.",
+      "A quiet place to listen, gather and remember.",
+      memberNav,
     );
   } catch {
     return unavailable();

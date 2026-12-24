@@ -307,7 +307,7 @@ export default function Home() {
         <article>
           <p className={styles.label}>The Brighton House · Charlottetown, PEI</p>
           <h2>Weddings at Island Roots Homestead</h2>
-          <p>Plan an intimate ceremony with Jess. Inquiries are welcome for February 2027 onward.</p>
+          <p>Plan an intimate ceremony with Rev. Dr. Jess. Enquiries are welcome for February 2027 onward. Eternal Love is $555 CAD (four attendees total) and Sacred Union is $1,111 CAD (up to 20 attendees total). Legal wedding bookings are subject to confirmation of active PEI marriage authorization.</p>
           <div className={styles.serviceActions}>
             <a className={styles.secondary} href={weddingUrl + "#inquire"}>Ask about your wedding date <span aria-hidden="true">↗</span></a>
             <a href={homesteadEnquiry}>Enquire about Island Roots</a>

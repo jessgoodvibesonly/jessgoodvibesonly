@@ -35,9 +35,9 @@ export default function WeddingEnquiry() {
         <label>Your names<input name="name" maxLength={100} required /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
         <label>Preferred date or dates<input name="date" maxLength={100} /></label>
-        <label>Number of guests<input name="guests" inputMode="numeric" maxLength={30} /></label>
+        <label>Total attendees (including the couple and witnesses)<input name="guests" inputMode="numeric" maxLength={30} /></label>
       </div>
-      <label>What do you envision for your ceremony?<textarea name="message" rows={5} maxLength={3000} required /></label>
+      <label>Which package do you prefer? Tell us your ceremony ideas and any accessibility needs.<textarea name="message" rows={5} maxLength={3000} required /></label>
       <div className="enquiry-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="enquiry-consent"><input name="consent" type="checkbox" required />I agree to Jess using these details to respond to my enquiry.</label>
       <p className="enquiry-privacy">Your details are stored privately and sent to Jess so she can reply. Please include only information needed for your ceremony enquiry.</p>

@@ -13,7 +13,7 @@ const earthSchoolUrl = "https://earth-school-five.vercel.app";
 const socialLinks = [
   { label: "Instagram", handle: "@jessgoodvibesonly", url: "https://www.instagram.com/jessgoodvibesonly/" },
   { label: "YouTube", handle: "@EarthSchoolOfficial", url: "https://www.youtube.com/@EarthSchoolOfficial" },
-  { label: "LinkedIn", handle: "Rev. Dr. Jess", url: "https://www.linkedin.com/in/jessica-simmonds-aspire4/" },
+  { label: "LinkedIn", handle: "Rev. Dr. Jess", url: "https://www.linkedin.com/in/jessgoodvibesonly/" },
 ];
 const guestTransmissionInquiryUrl =
   "mailto:jessgoodvibesonly@gmail.com?subject=" +

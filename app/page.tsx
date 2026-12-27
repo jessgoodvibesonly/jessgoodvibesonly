@@ -136,6 +136,7 @@ const originalArtHighlights = [
 
 const speakingTopics = [
   "The Art of Conscious Programming: Remembering Who You Are",
+  "AI in the Real World: Beyond the Hype",
   "AI, Consciousness, and the Future of Human Development",
   "Technology and the Human Mind",
   "The Future of VR/AR Human Development Experiences",
@@ -232,7 +233,7 @@ export default function Home() {
             <a className="nav-link" href="#guest-transmissions">Be in the Game</a>
             <a className="nav-link" href="/inner-circle">The Inner Circle</a>
             <a className="nav-link" href="#art">My Art</a>
-            <a className="nav-link" href="#talks">Talks</a>
+            <a className="nav-link" href="#talks">Talks &amp; AI</a>
             <a className="nav-link" href="#private-sessions">Private Sessions</a>
             <a className="nav-link" href="#podcast">Podcasts</a>
             <a className="nav-link" href="#credentials">Meet Jess</a>
@@ -254,7 +255,7 @@ export default function Home() {
               <a href="#guest-transmissions">Be in the Game</a>
               <a href="/inner-circle">The Inner Circle</a>
               <a href="#art">My Art</a>
-              <a href="#talks">Talks</a>
+              <a href="#talks">Talks &amp; AI</a>
               <a href="#private-sessions">Private Sessions</a>
               <a href="#podcast">Podcasts</a>
               <a href="#credentials">Meet Jess</a>
@@ -330,7 +331,7 @@ export default function Home() {
           <p style={{maxWidth:"65ch",lineHeight:1.7}}>Intuition, consciousness, metaphysics, meditation and the art of being human. Select an experience and book directly, or contact Jess with questions.</p>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:"14px",marginTop:"22px"}}>
             {[
-              {tag:"ONE-TO-ONE · 30 MINUTES",name:"Free Call with Jess",price:"Free",note:"Bring a ChatGPT question, a creative project, or something you’re working through in life.",url:"/bringing-the-light-to-ai#free-call",cta:"Explore the Free Call"},
+              {tag:"ONE-TO-ONE · 30 MINUTES",name:"Free Call with Jess",price:"Free",note:"Bring a ChatGPT question, a creative project, or something you’re working through in life.",url:"/bringing-the-light-to-ai/story#free-call",cta:"Explore the Free Call"},
               {tag:"ONE-TO-ONE · 15 MINUTES",name:"Introductory Call",price:"$33 CAD",note:"A short introductory conversation. Contact Jess to arrange yours.",url:"mailto:jessgoodvibesonly@gmail.com?subject=15-minute%20introductory%20call%20%E2%80%94%20%2433",cta:"Enquire About Intro"},
               {tag:"ONE-TO-ONE · 45 MINUTES",name:"Intuitive Clarity Reading",price:"$111 CAD",note:"Personal intuitive guidance and perspective.",url:bookingUrl,cta:"Book a Reading"},
             ].map((offer)=>(
@@ -477,6 +478,13 @@ export default function Home() {
           <p className="service-description">Remembering who you are. A personal, practical exploration of the biological space suit, neurodivergence, nervous system awareness, compassion, boundaries, sound and meditation, the creative power of AI, and the everyday choices that reshape a life.</p>
           <p className="service-description">Drawing on her own transformation—from rediscovering her identity as an intuitive, channeler, artist and creator to building EARTH SCHOOL—Jess introduces the 33 ACTS of Becoming: simple, real-world practices for making room for love, opportunity, confidence, travel and creativity. An engaging talk for retreats, conferences and communities ready to turn reflection into action.</p>
           <a className="btn secondary" href="mailto:jessgoodvibesonly@gmail.com?subject=Book%20Jess%20%E2%80%94%20The%20Art%20of%20Conscious%20Programming">Enquire About This Talk ↗</a>
+        </div>
+        <div className="service-card" style={{ margin: "2rem 0", textAlign: "left" }}>
+          <p className="service-label">NEO&amp;NOVA AI · PROFESSIONAL DEVELOPMENT</p>
+          <h4>AI in the Real World: <span className="color-pop pop-cyan">Beyond the Hype</span></h4>
+          <p className="service-description">Practical AI literacy for PEI high schools, colleges, universities, healthcare teams, pharmacists, paramedics, tourism and hospitality, culinary programs, workplaces and community organizations. Live demonstrations, critical thinking, privacy, creativity and responsible use—adapted to your audience, including beginners and AI skeptics.</p>
+          <p className="service-description">Jess brings nearly 25 years of school ownership and teaching, Foundry residency, an AI Together presentation, and the experience of building and publishing EARTH SCHOOL in Fortnite. Confirmed Spark Tank 6.0 judge on January 25, 2027.</p>
+          <a className="btn" href="/bringing-the-light-to-ai#organizations">Explore AI education &amp; speaking</a>
         </div>
         <p className="speaking-topics-intro">Core Topics:</p>
         <div className="topicGrid">
@@ -711,8 +719,8 @@ export default function Home() {
         <nav aria-label="Explore the EARTH SCHOOL Multiverse" style={{display:"flex",justifyContent:"center",gap:"16px 24px",flexWrap:"wrap",margin:"24px auto",fontSize:"1rem"}}>
           <a href="https://earth-school-the-multiverse.vercel.app/">The Multiverse</a>
           <a href="https://earth-school-neo-nova.jessgoodvibesonly.chatgpt.site">NEO&amp;NOVA companion</a>
-          <a href="/bringing-the-light-to-ai">NEO&amp;NOVA newspaper · AI training</a>
-          <a href="/bringing-the-light-to-ai">Bringing the Light to AI</a>
+          <a href="/bringing-the-light-to-ai">Bringing the Light to AI · education &amp; speaking</a>
+          <a href="https://neonova-ai-training.jessgoodvibesonly.chatgpt.site/">NEO&amp;NOVA professional training</a>
           <a href="/inner-circle">The Inner Circle</a>
           <a href="https://earthschoolmagicshop.vercel.app/">The Magic Shop</a>
         </nav>

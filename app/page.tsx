@@ -534,8 +534,9 @@ export default function Home() {
             <p className="guest-transmissions-small-label">A NEW WAY TO SHARE WHAT YOU KNOW</p>
             <h3>Want to leave a <span className="color-pop pop-yellow">transmission?</span></h3>
             <p>Tell us a little about your work, the topic you&apos;d love to explore and whether the voicemail or drive-in speaks to you.</p>
+            <a className="btn guest-transmissions-button" href="/echo-point-calls">Request a free collaboration call ↗</a>{" "}
             <a className="btn guest-transmissions-button" href={guestTransmissionInquiryUrl}>Request to Be in the Game <span aria-hidden="true">↗</span></a>
-            <p className="guest-transmissions-apply-note">This opens a pre-filled email to Jess. Send it from your email app to make your enquiry.</p>
+            <p className="guest-transmissions-apply-note">Choose a conversation or send a written proposal. Both options use your email app.</p>
           </div>
         </div>
         <p className="guest-transmissions-permission">If we decide to work together, we’ll agree in writing on compensation, credit, a limited non-exclusive in-game licence and your approval of the edited audio and transcript. We’ll ask separately about promotional use.</p>
@@ -703,11 +704,11 @@ export default function Home() {
         <div className="final-cta-buttons" role="group" aria-label="Explore Jessica’s ecosystem">
           <a
             className="btn final-cta-primary"
-            href="https://calendly.com/aspiritualwarriorspath/synergy-call-aspire-x-earth-school-x-partnerships"
+            href="/echo-point-calls"
             target="_blank"
             rel="noreferrer"
           >
-            Book a Synergy Call
+            Request an EARTH SCHOOL call
           </a>
           <a className="btn final-cta-secondary" href={earthSchoolUrl} target="_blank" rel="noreferrer">
             Explore Earth School
